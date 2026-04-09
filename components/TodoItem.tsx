@@ -1,4 +1,4 @@
-﻿import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, Pressable, StyleSheet } from "react-native";
 import { colors, spacing, radius, typeScale } from "../constants/theme";
 
 type Todo = {

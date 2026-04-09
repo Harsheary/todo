@@ -1,4 +1,4 @@
-﻿import { View, TextInput, Pressable, Text, StyleSheet } from "react-native";
+import { View, TextInput, Pressable, Text, StyleSheet } from "react-native";
 import { colors, spacing, radius, typeScale } from "../constants/theme";
 
 type TodoInputProps = {
@@ -24,7 +24,7 @@ export default function TodoInput({
         placeholder="Add a task"
         placeholderTextColor={colors.textMuted}
         style={styles.input}
-        returnKeyType={isEditing ? "done" : "add"}
+        returnKeyType={isEditing ? "done" : "go"}
         onSubmitEditing={onSubmit}
         blurOnSubmit={false}
       />
