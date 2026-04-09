@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# Honey Tasks (Expo + InsForge)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple todo app built with Expo React Native, now backed by InsForge for authentication and database storage.
 
-## Get started
+## Local Setup
 
-1. Install dependencies
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Create a `.env` file in the project root:
+
+   ```env
+   EXPO_PUBLIC_INSFORGE_URL=https://your-app-key.your-region.insforge.app
+   EXPO_PUBLIC_INSFORGE_ANON_KEY=your-public-anon-key
+   ```
+
+3. Start the app:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Backend Notes (InsForge CLI)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Use `npx @insforge/cli` for all backend tasks:
 
 ```bash
-npm run reset-project
+npx @insforge/cli whoami
+npx @insforge/cli current
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Current backend schema for todos:
 
-## Learn more
+- `id` UUID primary key
+- `user_id` UUID references `auth.users(id)`
+- `text` text
+- `due_date` date
+- `created_at` timestamptz
+- `updated_at` timestamptz
 
-To learn more about developing your project with Expo, look at the following resources:
+RLS is enabled so users can only read/write their own todos.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Authentication
 
-## Join the community
+- Email/password sign up and sign in are implemented in the app.
+- New users may need to verify email first depending on your InsForge auth settings.
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm run start`
+- `npm run android`
+- `npm run ios`
+- `npm run web`
+- `npm run lint`
