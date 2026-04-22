@@ -1,11 +1,6 @@
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { colors, spacing, radius, typeScale } from "../constants/theme";
-
-type DateItem = {
-  key: string;
-  label: string;
-  day: string;
-};
+import type { DateItem } from "../features/todos/types";
 
 type DateStripProps = {
   dates: DateItem[];

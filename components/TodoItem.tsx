@@ -1,10 +1,6 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { colors, spacing, radius, typeScale } from "../constants/theme";
-
-type Todo = {
-  id: string;
-  text: string;
-};
+import type { Todo } from "../features/todos/types";
 
 type TodoItemProps = {
   item: Todo;
